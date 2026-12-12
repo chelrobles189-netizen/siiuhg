@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor ❤️ | Nuestra Historia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif elegante) & Plus Jakarta Sans (Sans limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti para celebraciones -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Configuración de Tailwind y Estilos Personalizados -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDF8F5',
+                        blush: '#FADADD',
+                        roseSoft: '#F4ACB7',
+                        burgundy: '#6D1D3A',
+                        burgundyDark: '#4A1025',
+                        gold: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '14%': { transform: 'scale(1.15)' },
+                            '28%': { transform: 'scale(1)' },
+                            '42%': { transform: 'scale(1.15)' },
+                            '70%': { transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y variables */
+        body {
+            background-color: #FDF8F5;
+            color: #3D1E26;
+            overflow-x: hidden;
+        }
+
+        /* Fondo con gradiente sutil cálido */
+        .bg-romantic-gradient {
+            background: radial-gradient(circle at top right, #FADADD 0%, #FDF8F5 45%, #F9EBE8 100%);
+        }
+
+        /* Efecto Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 10px 30px -5px rgba(109, 29, 58, 0.08);
+        }
+
+        /* Estilos del Sobre Interactivo 3D */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #F4ACB7;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(109, 29, 58, 0.2);
+            transition: transform 0.6s ease;
+        }
+        @media (min-width: 640px) {
+            .envelope {
+                width: 420px;
+                height: 280px;
+            }
+        }
+        /* Solapa superior del sobre */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 125px solid #E58D9B;
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            z-index: 30;
+            border-radius: 12px 12px 0 0;
+        }
+        @media (min-width: 640px) {
+            .envelope-flap {
+                border-left: 210px solid transparent;
+                border-right: 210px solid transparent;
+                border-top: 160px solid #E58D9B;
+            }
+        }
+        /* Bolsillos inferiores/laterales del sobre */
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #FADADD;
+            border-right: 160px solid #F7C5CD;
+            border-bottom: 115px solid #F2B5BF;
+            border-top: 105px solid transparent;
+            border-radius: 0 0 12px 12px;
+            z-index: 20;
+        }
+        @media (min-width: 640px) {
+            .envelope-pocket {
+                border-left: 210px solid #FADADD;
+                border-right: 210px solid #F7C5CD;
+                border-bottom: 145px solid #F2B5BF;
+                border-top: 135px solid transparent;
+            }
+        }
+        /* Carta interior que sube al abrir */
+        .envelope-letter {
+            position: absolute;
+            bottom: 10px;
+            left: 5%;
+            width: 90%;
+            height: 85%;
+            background: #FFFDFB;
+            border-radius: 8px;
+            z-index: 10;
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border: 1px solid #F3E5AB;
+        }
+
+        /* Estado Abierto del Sobre */
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+        .envelope.open .envelope-letter {
+            transform: translateY(-90px);
+            z-index: 25;
+        }
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Sello de cera */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            background: radial-gradient(circle at 30% 30%, #8E244D, #59122B);
+            border-radius: 50%;
+            z-index: 40;
+            box-shadow: 0 6px 15px rgba(89, 18, 43, 0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+            border: 2px solid #D4AF37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        /* Tarjetas Flip (Razones por las que me encantas) */
+        .flip-card {
+            perspective: 1000px;
+            height: 210px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .flip-card-front {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 8px 25px rgba(109, 29, 58, 0.06);
+        }
+        .flip-card-back {
+            background: linear-gradient(135deg, #6D1D3A 0%, #4A1025 100%);
+            color: #FDF8F5;
+            transform: rotateY(180deg);
+            border: 1px solid #D4AF37;
+            box-shadow: 0 12px 30px rgba(109, 29, 58, 0.2);
+        }
+
+        /* Cursor de máquina de escribir */
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+            color: #6D1D3A;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Partículas flotantes de fondo */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.4; }
+            85% { opacity: 0.4; }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E58D9B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6D1D3A;
+        }
+    </style>
+</head>
+<body class="bg-romantic-gradient min-h-screen font-sans selection:bg-burgundy selection:text-white relative">
+
+    <!-- Contenedor de corazones flotantes sutiles en el fondo -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Botón discreto de Personalización (Engranaje) -->
+    <button id="open-settings-btn" title="Personalizar dedicatoria" 
+        class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full glass-card flex items-center justify-center text-burgundy hover:bg-burgundy hover:text-white transition-all duration-300 shadow-md group">
+        <i class="fa-solid fa-gear text-lg group-hover:rotate-90 transition-transform duration-500"></i>
+    </button>
+
+    <!-- =========================================================
+         1. PANTALLA DE BIENVENIDA: SOBRE INTERACTIVO
+    ========================================================== -->
+    <section id="envelope-screen" class="fixed inset-0 z-40 bg-romantic-gradient flex flex-col items-center justify-center p-6 transition-all duration-1000">
+        <div class="text-center mb-8 animate-fade-in">
+            <span class="inline-block px-4 py-1 rounded-full bg-blush/60 text-burgundy text-xs font-semibold tracking-widest uppercase mb-3 border border-gold/30">
+                Una sorpresa especial
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy mb-2">
+                Para <span id="intro-partner-name" class="italic text-burgundyDark">Mi Amor</span>
+            </h1>
+            <p class="text-sm sm:text-base text-burgundy/75">Toca el sello de corazón para abrir tu carta</p>
+        </div>
+
+        <!-- Sobre 3D -->
+        <div class="envelope-wrapper my-4">
+            <div id="envelope" class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-letter text-center">
+                    <i class="fa-solid fa-heart text-burgundy text-2xl mb-2"></i>
+                    <p class="font-serif italic text-burgundy text-sm sm:text-base font-medium">
+                        "Eres mi lugar favorito en el mundo..."
+                    </p>
+                </div>
+                <div class="envelope-pocket"></div>
+                
+                <!-- Sello interactivo -->
+                <button id="open-envelope-btn" aria-label="Abrir sobre" class="wax-seal animate-heartbeat">
+                    <i class="fa-solid fa-heart text-goldLight text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <p class="mt-10 text-xs text-burgundy/60 flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-gold"></i> Hecho con todo mi cariño por <span id="intro-sender-name" class="font-semibold">Mí</span>
+        </p>
+    </section>
+
+    <!-- =========================================================
+         CONTENIDO PRINCIPAL (Se revela al abrir el sobre)
+    ========================================================== -->
+    <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000 relative z-10 pb-20">
+        
+        <!-- HERO / ENCABEZADO -->
+        <header class="pt-16 pb-12 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-burgundy text-xs sm:text-sm font-medium mb-6">
+                <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i>
+                <span>Nuestra Historia de Amor</span>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-burgundy leading-tight mb-4">
+                <span id="hero-sender-name">Yo</span> <span class="text-gold font-normal italic">&</span> <span id="hero-partner-name">Tú</span>
+            </h1>
+            
+            <p class="text-base sm:text-lg text-burgundy/80 max-w-xl mx-auto leading-relaxed font-light">
+                Cada día a tu lado es una nueva página favorita. Aquí guardo un pedacito de lo mucho que significas para mí.
+            </p>
+        </header>
+
+        <!-- =========================================================
+             3. CONTADOR DE TIEMPO JUNTOS EN TIEMPO REAL
+        ========================================================== -->
+        <section class="py-10 px-4 sm:px-6 max-w-4xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <!-- Adorno sutil -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-roseSoft/20 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-gold/15 rounded-full blur-2xl"></div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-burgundy mb-2">
+                    El tiempo que llevo amándote
+                </h2>
+                <p class="text-xs sm:text-sm text-burgundy/70 mb-8">
+                    Desde aquel hermoso <span id="display-start-date" class="font-semibold text-burgundy">14 de Febrero de 2024</span>
+                </p>
+
+                <!-- Grid del Contador -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+                    <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-gold/30 shadow-sm">
+                        <span id="timer-days" class="block font-serif text-3xl sm:text-5xl font-bold text-burgundy">0</span>
+                        <span class="text-xs uppercase tracking-wider text-burgundy/70 font-semibold mt-1 block">Días</span>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-gold/30 shadow-sm">
+                        <span id="timer-hours" class="block font-serif text-3xl sm:text-5xl font-bold text-burgundy">00</span>
+                        <span class="text-xs uppercase tracking-wider text-burgundy/70 font-semibold mt-1 block">Horas</span>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-gold/30 shadow-sm">
+                        <span id="timer-minutes" class="block font-serif text-3xl sm:text-5xl font-bold text-burgundy">00</span>
+                        <span class="text-xs uppercase tracking-wider text-burgundy/70 font-semibold mt-1 block">Minutos</span>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-gold/30 shadow-sm">
+                        <span id="timer-seconds" class="block font-serif text-3xl sm:text-5xl font-bold text-rose-600">00</span>
+                        <span class="text-xs uppercase tracking-wider text-burgundy/70 font-semibold mt-1 block">Segundos</span>
+                    </div>
+                </div>
+
+                <p class="mt-6 text-xs sm:text-sm italic font-serif text-burgundy/80">
+                    ...y cada segundo sigue valiendo la pena.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. SECCIÓN: RAZONES POR LAS QUE ME ENCANTAS (FLIP CARDS)
+        ========================================================== -->
+        <section class="py-12 px-4 sm:px-6 max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-widest text-gold font-bold">Pequeños detalles</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-1">
+                    Razones por las que me encantas
+                </h2>
+                <p class="text-sm text-burgundy/75 mt-2">Toca cada tarjeta para descubrir un mensaje</p>
+            </div>
+
+            <!-- Contenedor dinámico de tarjetas -->
+            <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Se generan con JavaScript -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. GENERADOR INTERACTIVO DE "NUESTRA PRÓXIMA CITA"
+        ========================================================== -->
+        <section class="py-12 px-4 sm:px-6 max-w-3xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 text-center border-2 border-gold/30">
+                <div class="w-14 h-14 rounded-full bg-blush/70 text-burgundy flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner">
+                    <i class="fa-solid fa-dice"></i>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mb-2">
+                    ¿Qué hacemos en nuestra próxima cita?
+                </h2>
+                <p class="text-sm text-burgundy/75 mb-6">
+                    Deja que el destino elija nuestro próximo plan romántico juntos
+                </p>
+
+                <!-- Caja de resultado de la ruleta -->
+                <div class="bg-white/90 rounded-2xl p-6 mb-6 min-h-[110px] flex flex-col items-center justify-center border border-roseSoft/50 shadow-inner">
+                    <span id="date-idea-icon" class="text-3xl mb-2">✨</span>
+                    <p id="date-idea-text" class="font-serif text-xl sm:text-2xl font-semibold text-burgundy">
+                        Presiona el botón para descubrirlo
+                    </p>
+                </div>
+
+                <button id="spin-date-btn" 
+                    class="px-8 py-4 rounded-full bg-gradient-to-r from-burgundy to-burgundyDark text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 inline-flex items-center gap-3 border border-gold/40">
+                    <i class="fa-solid fa-sparkles text-goldLight"></i>
+                    <span>Elegir nuestra cita</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. CARTA FINAL (TYPEWRITER) Y PREGUNTA INTERACTIVA
+        ========================================================== -->
+        <section class="py-12 px-4 sm:px-6 max-w-3xl mx-auto">
+            <div class="bg-[#FFFDFB] rounded-3xl p-8 sm:p-12 shadow-xl border border-gold/40 relative">
+                <!-- Sello decorativo esquina -->
+                <div class="absolute top-6 right-6 text-burgundy/20 text-4xl">
+                    <i class="fa-solid fa-quote-right"></i>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mb-6">
+                    Para ti, <span id="letter-partner-name">mi amor</span>:
+                </h3>
+
+                <!-- Texto con efecto máquina de escribir -->
+                <div class="min-h-[160px] text-burgundy/90 text-base sm:text-lg leading-relaxed font-light space-y-4">
+                    <p id="typewriter-text" class="typewriter-cursor"></p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-blush flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-burgundy/60 uppercase tracking-wider">Con todo mi amor,</p>
+                        <p id="letter-sender-name" class="font-serif italic text-xl font-bold text-burgundy mt-1">Tu persona favorita</p>
+                    </div>
+                    <i class="fa-solid fa-heart text-3xl text-burgundy animate-heartbeat"></i>
+                </div>
+            </div>
+
+            <!-- Pregunta interactiva divertida -->
+            <div id="proposal-box" class="mt-12 glass-card rounded-3xl p-8 text-center relative overflow-hidden">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mb-3">
+                    ¿Seguimos escribiendo nuestra historia juntos?
+                </h3>
+                <p id="proposal-subtext" class="text-sm text-burgundy/75 mb-8">
+                    Prometo llenarla de risas, abrazos y momentos inolvidables.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 min-h-[70px] relative">
+                    <button id="yes-btn" 
+                        class="px-8 py-3.5 rounded-full bg-burgundy text-white font-semibold shadow-lg hover:bg-burgundyDark hover:scale-105 transition-all duration-300 flex items-center gap-2 z-10">
+                        <i class="fa-solid fa-heart text-rose-300"></i>
+                        <span>¡Sí, por siempre!</span>
+                    </button>
+
+                    <button id="no-btn" 
+                        class="px-6 py-3.5 rounded-full bg-white/80 text-burgundy/70 font-medium border border-burgundy/20 shadow-sm transition-all duration-200">
+                        No lo sé...
+                    </button>
+                </div>
+
+                <!-- Mensaje oculto cuando presiona "Sí" -->
+                <div id="yes-celebration" class="hidden mt-6 p-4 rounded-2xl bg-blush/50 border border-gold/40 animate-fade-in">
+                    <p class="font-serif text-xl font-bold text-burgundy">
+                        ¡Sabía que dirías que sí! ❤️ Te amo muchísimo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-burgundy/50 mt-8">
+            <p>Creado exclusivamente para celebrar nuestro amor ✨</p>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         2. MODAL DE PERSONALIZACIÓN RÁPIDA (localStorage)
+    ========================================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-burgundyDark/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FFFDFB] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gold/40">
+            <div class="flex items-center justify-between pb-4 border-b border-blush">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-burgundy text-xl"></i>
+                    <h2 class="font-serif text-2xl font-bold text-burgundy">Personalizar Dedicatoria</h2>
+                </div>
+                <button id="close-settings-btn" class="w-9 h-9 rounded-full bg-blush/50 text-burgundy hover:bg-burgundy hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-burgundy/70 mt-3 mb-5">
+                Edita los datos a tu gusto. Todo se guardará automáticamente en este navegador para cuando se lo muestres a tu pareja.
+            </p>
+
+            <form id="settings-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Nombre de tu pareja</label>
+                        <input type="text" id="input-partner-name" required
+                            class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseSoft/60 text-burgundy focus:outline-none focus:border-burgundy text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Tu nombre</label>
+                        <input type="text" id="input-sender-name" required
+                            class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseSoft/60 text-burgundy focus:outline-none focus:border-burgundy text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Fecha en que empezaron</label>
+                    <input type="datetime-local" id="input-start-date" required
+                        class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseSoft/60 text-burgundy focus:outline-none focus:border-burgundy text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Carta final personalizada</label>
+                    <textarea id="input-letter-text" rows="4" required
+                        class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseSoft/60 text-burgundy focus:outline-none focus:border-burgundy text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-2">
+                        Razones por las que me encantas (6 tarjetas)
+                    </label>
+                    <div id="inputs-reasons-container" class="space-y-2.5">
+                        <!-- Inputs generados por JS -->
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-blush">
+                    <button type="button" id="reset-defaults-btn" class="text-xs text-burgundy/60 hover:text-burgundy underline">
+                        Restaurar valores originales
+                    </button>
+                    <button type="submit" class="px-6 py-3 rounded-full bg-burgundy text-white font-semibold text-sm shadow-md hover:bg-burgundyDark transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Guardar cambios</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LÓGICA JAVASCRIPT
+    ========================================================== -->
+    <script>
+        // 1. DATOS POR DEFECTO
+        const DEFAULT_DATA = {
+            partnerName: "Mi Amor",
+            senderName: "Tu Persona Favorita",
+            startDate: "2024-02-14T18:00",
+            letterText: "Desde que llegaste a mi vida, todo tiene un brillo diferente. Gracias por ser mi paz en los días difíciles, mi risa favorita y mi mejor aventura. No importa cuántos días pasen, siempre te volvería a elegir a ti una y mil veces más.",
+            reasons: [
+                { title: "Tu sonrisa", text: "Tiene el poder mágico de arreglarme hasta el día más gris en un segundo.", icon: "fa-face-smile-beam" },
+                { title: "Nuestras pláticas", text: "Contigo las horas pasan como minutos y nunca me canso de escucharte.", icon: "fa-comments" },
+                { title: "Tu forma de ser", text: "Admiro tu corazón tan noble, tu paciencia y la luz que transmites.", icon: "fa-sun" },
+                { title: "Tus abrazos", text: "Son el único lugar del mundo donde siento que todo está exactamente bien.", icon: "fa-hands-holding-heart" },
+                { title: "Tu mirada", text: "Cuando me miras siento que encontré mi hogar para toda la vida.", icon: "fa-eye" },
+                { title: "Nuestro equipo", text: "Juntos hacemos que hasta lo más cotidiano se convierta en un recuerdo hermoso.", icon: "fa-infinity" }
+            ]
+        };
+
+        // Ideas para la ruleta de citas
+        const DATE_IDEAS = [
+            { text: "Noche de películas, cobijas y nuestra pizza favorita", icon: "🍕🎬" },
+            { text: "Picnic al atardecer con música suave y snacks ricos", icon: "🧺🌅" },
+            { text: "Cocinar juntos una receta nueva (con postre incluido)", icon: "🍝👩‍🍳" },
+            { text: "Paseo nocturno caminando de la mano por un helado", icon: "🍦🌙" },
+            { text: "Maratón de juegos de mesa y apuestas divertidas", icon: "🎲🏆" },
+            { text: "Ver las estrellas lejos del ruido de la ciudad", icon: "✨🌌" },
+            { text: "Tarde de café, postres y plática sin ver el celular", icon: "☕🥐" },
+            { text: "Noche de spa casero, mascarillas y masajes", icon: "🕯️💆" }
+        ];
+
+        // Estado actual cargado desde localStorage o por defecto
+        let appData = loadData();
+        let timerInterval = null;
+        let typewriterStarted = false;
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem('romanticApp_data_v1');
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error("Error leyendo localStorage:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveData(data) {
+            try {
+                localStorage.setItem('romanticApp_data_v1', JSON.stringify(data));
+                appData = data;
+            } catch (e) {
+                console.error("Error guardando en localStorage:", e);
+            }
+        }
+
+        // 2. INICIALIZACIÓN DE LA INTERFAZ
+        function renderAll() {
+            // Actualizar textos dinámicos
+            document.getElementById('intro-partner-name').textContent = appData.partnerName;
+            document.getElementById('intro-sender-name').textContent = appData.senderName;
+            document.getElementById('hero-partner-name').textContent = appData.partnerName;
+            document.getElementById('hero-sender-name').textContent = appData.senderName;
+            document.getElementById('letter-partner-name').textContent = appData.partnerName;
+            document.getElementById('letter-sender-name').textContent = appData.senderName;
+
+            // Formatear fecha legible
+            const dateObj = new Date(appData.startDate);
+            if (!isNaN(dateObj.getTime())) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('display-start-date').textContent = dateObj.toLocaleDateString('es-ES', options);
+            }
+
+            // Renderizar tarjetas de razones
+            renderReasonsCards();
+
+            // Iniciar o actualizar contador
+            startCountdown();
+
+            // Si la carta ya estaba visible, actualizar su texto
+            if (typewriterStarted) {
+                document.getElementById('typewriter-text').textContent = appData.letterText;
+            }
+        }
+
+        // 3. CREAR PARTICULAS DE CORAZONES EN EL FONDO
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const icons = ['❤️', '💖', '✨', '🌸', '💕'];
+            
+            for (let i = 0; i < 16; i++) {
+                const span = document.createElement('span');
+                span.className = 'floating-heart text-burgundy/40 select-none';
+                span.textContent = icons[i % icons.length];
+                span.style.left = `${Math.random() * 100}vw`;
+                span.style.fontSize = `${Math.random() * 14 + 12}px`;
+                span.style.animationDuration = `${Math.random() * 12 + 12}s`;
+                span.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(span);
+            }
+        }
+
+        // 4. ANIMACIÓN DEL SOBRE DE BIENVENIDA
+        const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+        const envelopeEl = document.getElementById('envelope');
+        const envelopeScreen = document.getElementById('envelope-screen');
+        const mainContent = document.getElementById('main-content');
+
+        openEnvelopeBtn.addEventListener('click', () => {
+            // Abrir solapa del sobre
+            envelopeEl.classList.add('open');
+            
+            // Lanzar confeti de corazones/rosas
+            triggerHeartConfetti();
+
+            // Transición hacia el contenido principal
+            setTimeout(() => {
+                envelopeScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+                mainContent.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    envelopeScreen.style.display = 'none';
+                    mainContent.classList.remove('opacity-0');
+                    startTypewriterObserver();
+                }, 700);
+            }, 1300);
+        });
+
+        // 5. CONTADOR EN TIEMPO REAL
+        function startCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            function update() {
+                const start = new Date(appData.startDate).getTime();
+                const now = new Date().getTime();
+                let diff = Math.max(0, now - start);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('timer-days').textContent = days;
+                document.getElementById('timer-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('timer-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('timer-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            timerInterval = setInterval(update, 1000);
+        }
+
+        // 6. RENDERIZADO DE TARJETAS INTERACTIVAS (FLIP CARDS)
+        function renderReasonsCards() {
+            const grid = document.getElementById('reasons-grid');
+            grid.innerHTML = '';
+
+            appData.reasons.forEach((reason, index) => {
+                const card = document.createElement('div');
+                card.className = 'flip-card';
+                card.innerHTML = `
+                    <div class="flip-card-inner">
+                        <!-- Frente -->
+                        <div class="flip-card-front">
+                            <span class="w-10 h-10 rounded-full bg-blush/80 text-burgundy flex items-center justify-center mb-3 text-lg border border-gold/30">
+                                <i class="fa-solid ${reason.icon || 'fa-heart'}"></i>
+                            </span>
+                            <span class="text-xs uppercase tracking-widest text-gold font-bold mb-1">Razón #${index + 1}</span>
+                            <h3 class="font-serif text-xl font-bold text-burgundy">${escapeHTML(reason.title)}</h3>
+                            <span class="mt-4 text-xs text-burgundy/60 flex items-center gap-1">
+                                <i class="fa-solid fa-rotate"></i> Toca para leer
+                            </span>
+                        </div>
+                        <!-- Reverso -->
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-heart text-goldLight text-xl mb-3"></i>
+                            <p class="text-sm sm:text-base leading-relaxed font-light">
+                                "${escapeHTML(reason.text)}"
+                            </p>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // 7. RULETA / GENERADOR DE PRÓXIMA CITA
+        const spinDateBtn = document.getElementById('spin-date-btn');
+        const dateIdeaText = document.getElementById('date-idea-text');
+        const dateIdeaIcon = document.getElementById('date-idea-icon');
+        let isSpinning = false;
+
+        spinDateBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            isSpinning = true;
+            spinDateBtn.disabled = true;
+            spinDateBtn.classList.add('opacity-75');
+
+            let count = 0;
+            const maxSpins = 18;
+            const interval = setInterval(() => {
+                const randomTemp = DATE_IDEAS[Math.floor(Math.random() * DATE_IDEAS.length)];
+                dateIdeaText.textContent = randomTemp.text;
+                dateIdeaIcon.textContent = randomTemp.icon;
+                count++;
+
+                if (count >= maxSpins) {
+                    clearInterval(interval);
+                    const finalChoice = DATE_IDEAS[Math.floor(Math.random() * DATE_IDEAS.length)];
+                    dateIdeaText.textContent = finalChoice.text;
+                    dateIdeaIcon.textContent = finalChoice.icon;
+                    
+                    triggerHeartConfetti();
+                    isSpinning = false;
+                    spinDateBtn.disabled = false;
+                    spinDateBtn.classList.remove('opacity-75');
+                }
+            }, 85);
+        });
+
+        // 8. EFECTO MÁQUINA DE ESCRIBIR (TYPEWRITER)
+        function startTypewriterObserver() {
+            const target = document.getElementById('typewriter-text');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !typewriterStarted) {
+                        typewriterStarted = true;
+                        typeWriterEffect(appData.letterText, target, 35);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            observer.observe(target);
+        }
+
+        function typeWriterEffect(text, element, speed) {
+            element.textContent = '';
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.classList.remove('typewriter-cursor');
+                }
+            }
+            type();
+        }
+
+        // 9. PREGUNTA INTERACTIVA FINAL (BOTÓN "NO" ESCURRIDIZO)
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const yesCelebration = document.getElementById('yes-celebration');
+        const proposalSubtext = document.getElementById('proposal-subtext');
+
+        const funnyNoPhrases = [
+            "¿Segura/o? ¡Piénsalo bien! 🙈",
+            "Ese botón no funciona hoy 😉",
+            "¡Ups, se movió! Intenta con el otro ❤️",
+            "Error 404: Opción no disponible",
+            "¡Ni lo intentes! 🥰"
+        ];
+        let noAttempts = 0;
+
+        function moveNoButton() {
+            const box = document.getElementById('proposal-box');
+            const boxRect = box.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calcular límites seguros dentro de la tarjeta
+            const maxX = Math.max(20, boxRect.width - btnRect.width - 30);
+            const maxY = Math.max(20, boxRect.height - btnRect.height - 30);
+
+            const randomX = Math.floor(Math.random() * maxX) - (maxX / 2);
+            const randomY = Math.floor(Math.random() * 60) - 30;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            proposalSubtext.textContent = funnyNoPhrases[noAttempts % funnyNoPhrases.length];
+            noAttempts++;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            yesCelebration.classList.remove('hidden');
+            noBtn.style.display = 'none';
+            proposalSubtext.textContent = "¡La mejor decisión de todas!";
+            triggerHeartConfetti();
+            setTimeout(triggerHeartConfetti, 500);
+        });
+
+        // 10. EFECTO CONFETI ROMÁNTICO
+        function triggerHeartConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 55,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    colors: ['#6D1D3A', '#F4ACB7', '#D4AF37', '#FF4D6D']
+                });
+            }
+        }
+
+        // 11. PANEL DE PERSONALIZACIÓN (MODAL)
+        const settingsModal = document.getElementById('settings-modal');
+        const openSettingsBtn = document.getElementById('open-settings-btn');
+        const closeSettingsBtn = document.getElementById('close-settings-btn');
+        const settingsForm = document.getElementById('settings-form');
+        const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+
+        function populateSettingsForm() {
+            document.getElementById('input-partner-name').value = appData.partnerName;
+            document.getElementById('input-sender-name').value = appData.senderName;
+            document.getElementById('input-start-date').value = appData.startDate;
+            document.getElementById('input-letter-text').value = appData.letterText;
+
+            const container = document.getElementById('inputs-reasons-container');
+            container.innerHTML = '';
+
+            appData.reasons.forEach((reason, idx) => {
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-xl bg-cream/70 border border-roseSoft/40 space-y-2';
+                div.innerHTML = `
+                    <input type="text" data-reason-title="${idx}" value="${escapeHTML(reason.title)}" placeholder="Título razón ${idx + 1}" required
+                        class="w-full px-3 py-1.5 rounded-lg bg-white border border-roseSoft/50 text-burgundy font-semibold text-xs focus:outline-none focus:border-burgundy">
+                    <input type="text" data-reason-text="${idx}" value="${escapeHTML(reason.text)}" placeholder="Descripción corta..." required
+                        class="w-full px-3 py-1.5 rounded-lg bg-white border border-roseSoft/50 text-burgundy text-xs focus:outline-none focus:border-burgundy">
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        openSettingsBtn.addEventListener('click', () => {
+            populateSettingsForm();
+            settingsModal.classList.remove('hidden');
+        });
+
+        closeSettingsBtn.addEventListener('click', () => {
+            settingsModal.classList.add('hidden');
+        });
+
+        settingsModal.addEventListener('click', (e) => {
+            if (e.target === settingsModal) {
+                settingsModal.classList.add('hidden');
+            }
+        });
+
+        settingsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const updatedReasons = appData.reasons.map((r, idx) => {
+                const titleInput = document.querySelector(`[data-reason-title="${idx}"]`).value.trim();
+                const textInput = document.querySelector(`[data-reason-text="${idx}"]`).value.trim();
+                return {
+                    ...r,
+                    title: titleInput || r.title,
+                    text: textInput || r.text
+                };
+            });
+
+            const newData = {
+                partnerName: document.getElementById('input-partner-name').value.trim() || "Mi Amor",
+                senderName: document.getElementById('input-sender-name').value.trim() || "Mí",
+                startDate: document.getElementById('input-start-date').value,
+                letterText: document.getElementById('input-letter-text').value.trim(),
+                reasons: updatedReasons
+            };
+
+            saveData(newData);
+            renderAll();
+            settingsModal.classList.add('hidden');
+            triggerHeartConfetti();
+        });
+
+        resetDefaultsBtn.addEventListener('click', () => {
+            localStorage.removeItem('romanticApp_data_v1');
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            populateSettingsForm();
+            renderAll();
+        });
+
+        // Utilidad de seguridad XSS
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Arrancar aplicación
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingParticles();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
